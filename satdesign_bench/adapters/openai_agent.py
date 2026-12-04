@@ -73,7 +73,10 @@ class OpenAIAgentAdapter(SpacecraftDesignerAdapter):
     ) -> None:
         self.verifier = verifier
         self.model = model
-        self.base_url = (base_url or os.environ.get("OPENAI_BASE_URL") or "https://api.deepseek.com/v1").rstrip("/")
+        raw_url = (base_url or os.environ.get("OPENAI_BASE_URL") or "https://api.deepseek.com/v1").rstrip("/")
+        if not raw_url.endswith("/v1"):
+            raw_url = raw_url + "/v1"
+        self.base_url = raw_url
         self.api_key = api_key or os.environ.get("OPENAI_API_KEY") or os.environ.get("DEEPSEEK_API_KEY") or ""
         self.max_rounds = max_rounds
 

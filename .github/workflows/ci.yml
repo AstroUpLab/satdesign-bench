@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run SatDesign-Bench Self-Tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Smoke Test Standalone SMAD Baseline (L1-L3)
+        run: python3 -m satdesign_bench run --adapter baseline_smad --tiers L1,L2,L3 --out /tmp/smad_ci.json

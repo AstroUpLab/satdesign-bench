@@ -12,6 +12,7 @@ from . import __version__
 from .adapters import (
     BaselineSMADAdapter,
     OpenAIAgentAdapter,
+    PureLLMAdapter,
     SatDesignHTTPAdapter,
     SatDesignLocalAdapter,
     SpacecraftDesignerAdapter,
@@ -32,6 +33,12 @@ def _build_adapter(args: argparse.Namespace) -> SpacecraftDesignerAdapter:
     name = args.adapter.lower()
     if name == "baseline_smad":
         return BaselineSMADAdapter()
+    if name == "pure_llm":
+        return PureLLMAdapter(
+            model=args.model,
+            base_url=args.llm_base_url,
+            api_key=args.api_key,
+        )
     if name == "satdesign_http":
         return SatDesignHTTPAdapter(base_url=args.url)
     if name == "satdesign_local":
@@ -105,7 +112,7 @@ def main(argv: List[str] | None = None) -> int:
     p_run.add_argument(
         "--adapter",
         required=True,
-        choices=["baseline_smad", "satdesign_http", "satdesign_local", "openai_agent"],
+        choices=["baseline_smad", "pure_llm", "satdesign_http", "satdesign_local", "openai_agent"],
         help="Target spacecraft designer or LLM agent adapter",
     )
     p_run.add_argument("--tiers", default="L1,L2,L3", help="Comma-separated tiers to run (e.g. L1,L2,L3 or L4)")

@@ -113,6 +113,7 @@ def format_leaderboard_markdown(report_paths: List[Path]) -> str:
             {
                 "name": data.get("adapter_name", fp.stem),
                 "composite": float(data.get("composite_score_pct", 0.0)),
+                "tiers_run": len(tiers),
                 "l1": l1,
                 "l2": l2,
                 "l2_mape": l2_mape,
@@ -121,20 +122,22 @@ def format_leaderboard_markdown(report_paths: List[Path]) -> str:
                 "file": fp.name,
             }
         )
-    entries.sort(key=lambda e: e["composite"], reverse=True)
+    entries.sort(key=lambda e: (e["tiers_run"], e["composite"]), reverse=True)
 
     lines = [
         "# SatDesign-Bench Leaderboard",
         "",
         f"_Generated UTC: {dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%d %H:%M:%S')}Z_",
         "",
-        "| Rank | System / Adapter | Composite | L1 Physics V&V | L2 Flight Calib (Held-Out MAPE) | L3 MDO & Traps | L4 Agent Eval |",
-        "| :---: | :--- | :---: | :---: | :---: | :---: | :---: |",
+        "| Rank | System / Adapter | Tiers | Composite | L1 Physics V&V | L2 Flight Calib (Held-Out MAPE) | L3 MDO & Traps | L4 Agent Eval |",
+        "| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |",
     ]
     for idx, e in enumerate(entries, start=1):
         l1_s = f"{e['l1']}%" if e["l1"] is not None else "—"
         l2_s = f"{e['l2']}% (`{e['l2_mape']}%`)" if e["l2"] is not None else "—"
         l3_s = f"{e['l3']}%" if e["l3"] is not None else "—"
         l4_s = f"{e['l4']}%" if e["l4"] is not None else "—"
-        lines.append(f"| {idx} | **{e['name']}** | **{e['composite']:.1f}** | {l1_s} | {l2_s} | {l3_s} | {l4_s} |")
+        lines.append(
+            f"| {idx} | **{e['name']}** | `{e['tiers_run']}/4` | **{e['composite']:.1f}** | {l1_s} | {l2_s} | {l3_s} | {l4_s} |"
+        )
     return "\n".join(lines) + "\n"
