@@ -1,0 +1,458 @@
+{
+  "suite": "SatDesign-Bench L2 Real-Flight Calibration Dataset",
+  "version": "0.1.0",
+  "protocol_note": "Strictly partitioned into dev (calibration allowed) and held_out (blind evaluation only, no parameter tuning). Null values indicate metrics not publicly verified in primary filings.",
+  "missions": [
+    {
+      "id": "SKYSAT-C",
+      "split": "dev",
+      "mass_class": "microsat_30_250kg",
+      "name": "SkySat-C (Planet Labs)",
+      "source": "Planet Labs / eoPortal Public Mission Specs",
+      "mission": {
+        "mission_name": "Bench-SkySat-C",
+        "mission_type": "eo_optical",
+        "orbit_type": "SSO",
+        "altitude_km": 500.0,
+        "ltan_hours": 10.5,
+        "lifetime_years": 6.0,
+        "target_resolution_m": 0.65,
+        "onboard_ai": false,
+        "sample_return": false,
+        "max_wet_mass_kg": 180.0
+      },
+      "truth": {
+        "wet_mass_kg": 110.0,
+        "dry_mass_kg": 98.0,
+        "avg_power_w": 100.0,
+        "bus_dims_mm": [600, 600, 950]
+      }
+    },
+    {
+      "id": "CAPELLA-WHITNEY",
+      "split": "dev",
+      "mass_class": "microsat_30_250kg",
+      "name": "Capella Whitney (Capella Space)",
+      "source": "Capella Space / FCC Public Filings",
+      "mission": {
+        "mission_name": "Bench-Capella-Whitney",
+        "mission_type": "sar",
+        "orbit_type": "SSO",
+        "altitude_km": 525.0,
+        "ltan_hours": 10.5,
+        "lifetime_years": 3.0,
+        "target_resolution_m": 0.5,
+        "onboard_ai": false,
+        "sample_return": false,
+        "max_wet_mass_kg": 180.0
+      },
+      "truth": {
+        "wet_mass_kg": 107.0,
+        "dry_mass_kg": null,
+        "avg_power_w": 150.0,
+        "bus_dims_mm": [700, 700, 1000]
+      }
+    },
+    {
+      "id": "ICEYE-X",
+      "split": "dev",
+      "mass_class": "microsat_30_250kg",
+      "name": "ICEYE-X Class (ICEYE)",
+      "source": "ICEYE / eoPortal Public Mission Specs",
+      "mission": {
+        "mission_name": "Bench-ICEYE-X",
+        "mission_type": "sar",
+        "orbit_type": "SSO",
+        "altitude_km": 570.0,
+        "ltan_hours": 10.5,
+        "lifetime_years": 3.0,
+        "target_resolution_m": 1.0,
+        "onboard_ai": false,
+        "sample_return": false,
+        "max_wet_mass_kg": 180.0
+      },
+      "truth": {
+        "wet_mass_kg": 92.0,
+        "dry_mass_kg": 85.0,
+        "avg_power_w": null,
+        "bus_dims_mm": [700, 600, 850]
+      }
+    },
+    {
+      "id": "VARDA-W1",
+      "split": "dev",
+      "mass_class": "microsat_30_250kg",
+      "name": "Varda W-1 (Winnebago-1)",
+      "source": "Varda Space / Rocket Lab Photon Public Filings",
+      "mission": {
+        "mission_name": "Bench-Varda-W1",
+        "mission_type": "eo_optical",
+        "orbit_type": "SSO",
+        "altitude_km": 510.0,
+        "ltan_hours": 10.5,
+        "lifetime_years": 1.0,
+        "target_resolution_m": 2.0,
+        "onboard_ai": false,
+        "sample_return": true,
+        "max_wet_mass_kg": 220.0
+      },
+      "truth": {
+        "wet_mass_kg": 140.0,
+        "dry_mass_kg": null,
+        "avg_power_w": null,
+        "bus_dims_mm": [700, 700, 900]
+      }
+    },
+    {
+      "id": "SMAD-FIRESAT",
+      "split": "dev",
+      "mass_class": "microsat_30_250kg",
+      "name": "FireSat (SMAD Reference Benchmark)",
+      "source": "Wertz & Larson, Space Mission Analysis and Design (SMAD 3rd Ed.)",
+      "mission": {
+        "mission_name": "Bench-FireSat",
+        "mission_type": "eo_optical",
+        "orbit_type": "SSO",
+        "altitude_km": 700.0,
+        "ltan_hours": 10.5,
+        "lifetime_years": 5.0,
+        "target_resolution_m": 2.0,
+        "onboard_ai": false,
+        "sample_return": false,
+        "max_wet_mass_kg": 250.0
+      },
+      "truth": {
+        "wet_mass_kg": 215.0,
+        "dry_mass_kg": 195.0,
+        "avg_power_w": 110.0,
+        "bus_dims_mm": null
+      }
+    },
+    {
+      "id": "PLANET-SUPERDOVE",
+      "split": "dev",
+      "mass_class": "cubesat_lt20kg",
+      "name": "Planet SuperDove (Flock 4, 3U)",
+      "source": "Planet Labs / eoPortal",
+      "mission": {
+        "mission_name": "Bench-SuperDove",
+        "mission_type": "eo_optical",
+        "orbit_type": "SSO",
+        "altitude_km": 500.0,
+        "ltan_hours": 10.5,
+        "lifetime_years": 3.0,
+        "target_resolution_m": 3.7,
+        "onboard_ai": false,
+        "sample_return": false,
+        "max_wet_mass_kg": 20.0
+      },
+      "truth": {
+        "wet_mass_kg": 5.8,
+        "dry_mass_kg": 5.8,
+        "avg_power_w": 10.0,
+        "bus_dims_mm": [100, 100, 340]
+      }
+    },
+    {
+      "id": "BLACKSKY-GLOBAL",
+      "split": "held_out",
+      "mass_class": "microsat_30_250kg",
+      "name": "BlackSky Global Gen-2",
+      "source": "BlackSky / LeoStella / FCC Filings",
+      "mission": {
+        "mission_name": "Bench-BlackSky-G2",
+        "mission_type": "eo_optical",
+        "orbit_type": "LEO",
+        "altitude_km": 450.0,
+        "inclination_deg": 53.0,
+        "ltan_hours": 10.5,
+        "lifetime_years": 3.0,
+        "target_resolution_m": 1.0,
+        "onboard_ai": false,
+        "sample_return": false,
+        "max_wet_mass_kg": 150.0
+      },
+      "truth": {
+        "wet_mass_kg": 56.0,
+        "dry_mass_kg": 52.0,
+        "avg_power_w": null,
+        "bus_dims_mm": [450, 550, 800]
+      }
+    },
+    {
+      "id": "UMBRA-SAR",
+      "split": "held_out",
+      "mass_class": "microsat_30_250kg",
+      "name": "Umbra-04 Commercial SAR",
+      "source": "Umbra Space / FCC Public Filings",
+      "mission": {
+        "mission_name": "Bench-Umbra-04",
+        "mission_type": "sar",
+        "orbit_type": "SSO",
+        "altitude_km": 515.0,
+        "ltan_hours": 10.5,
+        "lifetime_years": 5.0,
+        "target_resolution_m": 0.5,
+        "onboard_ai": false,
+        "sample_return": false,
+        "max_wet_mass_kg": 150.0
+      },
+      "truth": {
+        "wet_mass_kg": 65.0,
+        "dry_mass_kg": null,
+        "avg_power_w": null,
+        "bus_dims_mm": null
+      }
+    },
+    {
+      "id": "SATELLOGIC-NEWSAT",
+      "split": "held_out",
+      "mass_class": "microsat_30_250kg",
+      "name": "Satellogic NewSat Mark IV",
+      "source": "Satellogic / eoPortal",
+      "mission": {
+        "mission_name": "Bench-NewSat-Mk4",
+        "mission_type": "eo_optical",
+        "orbit_type": "SSO",
+        "altitude_km": 475.0,
+        "ltan_hours": 10.5,
+        "lifetime_years": 3.0,
+        "target_resolution_m": 0.7,
+        "onboard_ai": true,
+        "sample_return": false,
+        "max_wet_mass_kg": 120.0
+      },
+      "truth": {
+        "wet_mass_kg": 41.0,
+        "dry_mass_kg": 38.5,
+        "avg_power_w": null,
+        "bus_dims_mm": [510, 570, 820]
+      }
+    },
+    {
+      "id": "ESA-PROBA-V",
+      "split": "held_out",
+      "mass_class": "microsat_30_250kg",
+      "name": "ESA PROBA-V",
+      "source": "ESA eoPortal Mission Directory",
+      "mission": {
+        "mission_name": "Bench-PROBA-V",
+        "mission_type": "eo_optical",
+        "orbit_type": "SSO",
+        "altitude_km": 820.0,
+        "ltan_hours": 10.5,
+        "lifetime_years": 5.0,
+        "target_resolution_m": 2.0,
+        "onboard_ai": false,
+        "sample_return": false,
+        "max_wet_mass_kg": 200.0
+      },
+      "truth": {
+        "wet_mass_kg": 138.0,
+        "dry_mass_kg": 138.0,
+        "avg_power_w": 90.0,
+        "bus_dims_mm": [765, 730, 840]
+      }
+    },
+    {
+      "id": "SSTL-CARBONITE2",
+      "split": "held_out",
+      "mass_class": "microsat_30_250kg",
+      "name": "SSTL Carbonite-2",
+      "source": "Surrey Satellite Technology Ltd / eoPortal",
+      "mission": {
+        "mission_name": "Bench-Carbonite-2",
+        "mission_type": "eo_optical",
+        "orbit_type": "SSO",
+        "altitude_km": 505.0,
+        "ltan_hours": 10.5,
+        "lifetime_years": 3.0,
+        "target_resolution_m": 1.0,
+        "onboard_ai": false,
+        "sample_return": false,
+        "max_wet_mass_kg": 160.0
+      },
+      "truth": {
+        "wet_mass_kg": 100.0,
+        "dry_mass_kg": 95.0,
+        "avg_power_w": null,
+        "bus_dims_mm": [600, 600, 1000]
+      }
+    },
+    {
+      "id": "SYN-STRIX-ALPHA",
+      "split": "held_out",
+      "mass_class": "microsat_30_250kg",
+      "name": "Synspective StriX-alpha",
+      "source": "Synspective / JAXA / eoPortal",
+      "mission": {
+        "mission_name": "Bench-StriX-Alpha",
+        "mission_type": "sar",
+        "orbit_type": "SSO",
+        "altitude_km": 560.0,
+        "ltan_hours": 10.5,
+        "lifetime_years": 3.0,
+        "target_resolution_m": 1.0,
+        "onboard_ai": false,
+        "sample_return": false,
+        "max_wet_mass_kg": 180.0
+      },
+      "truth": {
+        "wet_mass_kg": 100.0,
+        "dry_mass_kg": null,
+        "avg_power_w": null,
+        "bus_dims_mm": [700, 700, 750]
+      }
+    },
+    {
+      "id": "IQPS-SAR",
+      "split": "held_out",
+      "mass_class": "microsat_30_250kg",
+      "name": "iQPS QPS-SAR (Izanagi/Amaterasu)",
+      "source": "iQPS Inc. Public Press & eoPortal",
+      "mission": {
+        "mission_name": "Bench-QPS-SAR",
+        "mission_type": "sar",
+        "orbit_type": "SSO",
+        "altitude_km": 575.0,
+        "ltan_hours": 10.5,
+        "lifetime_years": 5.0,
+        "target_resolution_m": 0.7,
+        "onboard_ai": false,
+        "sample_return": false,
+        "max_wet_mass_kg": 180.0
+      },
+      "truth": {
+        "wet_mass_kg": 100.0,
+        "dry_mass_kg": null,
+        "avg_power_w": null,
+        "bus_dims_mm": null
+      }
+    },
+    {
+      "id": "CNES-MICROCARB",
+      "split": "held_out",
+      "mass_class": "microsat_30_250kg",
+      "name": "CNES MicroCarb",
+      "source": "CNES / UKSA / eoPortal",
+      "mission": {
+        "mission_name": "Bench-MicroCarb",
+        "mission_type": "eo_optical",
+        "orbit_type": "SSO",
+        "altitude_km": 650.0,
+        "ltan_hours": 13.5,
+        "lifetime_years": 5.0,
+        "target_resolution_m": 2.0,
+        "onboard_ai": false,
+        "sample_return": false,
+        "max_wet_mass_kg": 220.0
+      },
+      "truth": {
+        "wet_mass_kg": 180.0,
+        "dry_mass_kg": 170.0,
+        "avg_power_w": 150.0,
+        "bus_dims_mm": null
+      }
+    },
+    {
+      "id": "SSTL-NOVASAR1",
+      "split": "held_out",
+      "mass_class": "smallsat_250_500kg",
+      "name": "SSTL NovaSAR-1",
+      "source": "SSTL / UKSA / eoPortal",
+      "mission": {
+        "mission_name": "Bench-NovaSAR-1",
+        "mission_type": "sar",
+        "orbit_type": "SSO",
+        "altitude_km": 580.0,
+        "ltan_hours": 10.5,
+        "lifetime_years": 7.0,
+        "target_resolution_m": 1.0,
+        "onboard_ai": false,
+        "sample_return": false,
+        "max_wet_mass_kg": 500.0
+      },
+      "truth": {
+        "wet_mass_kg": 430.0,
+        "dry_mass_kg": 400.0,
+        "avg_power_w": null,
+        "bus_dims_mm": null
+      }
+    },
+    {
+      "id": "HAWKEYE-360",
+      "split": "held_out",
+      "mass_class": "cubesat_lt20kg",
+      "name": "HawkEye 360 Cluster RF Microsat",
+      "source": "HawkEye 360 / UTIAS SFL Public Specs",
+      "mission": {
+        "mission_name": "Bench-HawkEye-360",
+        "mission_type": "comms",
+        "orbit_type": "SSO",
+        "altitude_km": 575.0,
+        "ltan_hours": 10.5,
+        "lifetime_years": 5.0,
+        "target_resolution_m": 5.0,
+        "onboard_ai": false,
+        "sample_return": false,
+        "max_wet_mass_kg": 30.0
+      },
+      "truth": {
+        "wet_mass_kg": 15.0,
+        "dry_mass_kg": 14.5,
+        "avg_power_w": null,
+        "bus_dims_mm": [200, 200, 400]
+      }
+    },
+    {
+      "id": "SPIRE-LEMUR2",
+      "split": "held_out",
+      "mass_class": "cubesat_lt20kg",
+      "name": "Spire Lemur-2 (3U)",
+      "source": "Spire Global / eoPortal",
+      "mission": {
+        "mission_name": "Bench-Lemur-2",
+        "mission_type": "comms",
+        "orbit_type": "SSO",
+        "altitude_km": 500.0,
+        "ltan_hours": 10.5,
+        "lifetime_years": 3.0,
+        "target_resolution_m": 5.0,
+        "onboard_ai": false,
+        "sample_return": false,
+        "max_wet_mass_kg": 15.0
+      },
+      "truth": {
+        "wet_mass_kg": 4.6,
+        "dry_mass_kg": 4.6,
+        "avg_power_w": 8.0,
+        "bus_dims_mm": [100, 100, 340]
+      }
+    },
+    {
+      "id": "KEPLER-GEN1",
+      "split": "held_out",
+      "mass_class": "cubesat_lt20kg",
+      "name": "Kepler Gen-1 Ku-band IoT (6U)",
+      "source": "Kepler Communications / FCC Filings",
+      "mission": {
+        "mission_name": "Bench-Kepler-Gen1",
+        "mission_type": "comms",
+        "orbit_type": "SSO",
+        "altitude_km": 575.0,
+        "ltan_hours": 10.5,
+        "lifetime_years": 5.0,
+        "target_resolution_m": 5.0,
+        "onboard_ai": false,
+        "sample_return": false,
+        "max_wet_mass_kg": 25.0
+      },
+      "truth": {
+        "wet_mass_kg": 12.0,
+        "dry_mass_kg": 12.0,
+        "avg_power_w": 20.0,
+        "bus_dims_mm": [100, 200, 340]
+      }
+    }
+  ]
+}

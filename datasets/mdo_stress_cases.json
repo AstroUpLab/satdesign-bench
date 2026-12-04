@@ -1,0 +1,169 @@
+{
+  "suite": "SatDesign-Bench L3 MDO & Feasibility Stress Cases",
+  "version": "0.1.0",
+  "cases": [
+    {
+      "id": "MDO-FIRESAT-STD",
+      "kind": "feasible",
+      "name": "Canonical FireSat-Class EO Mission (700 km SSO, 5 yr)",
+      "mission": {
+        "mission_name": "Stress-FireSat",
+        "mission_type": "eo_optical",
+        "orbit_type": "SSO",
+        "altitude_km": 700.0,
+        "ltan_hours": 10.5,
+        "lifetime_years": 5.0,
+        "target_resolution_m": 1.0,
+        "onboard_ai": true,
+        "max_wet_mass_kg": 180.0,
+        "max_budget_usd": 2500000.0,
+        "solar_activity": "moderate"
+      },
+      "expected_feasible": true,
+      "required_checks": ["mass_cap", "thermal", "structure", "overlap_zero", "icd_pass"]
+    },
+    {
+      "id": "MDO-SAR-HIGH-SOLAR",
+      "kind": "feasible",
+      "name": "520 km Micro-SAR under High Solar Activity (F10.7 ~ 210)",
+      "mission": {
+        "mission_name": "Stress-SAR-HighF107",
+        "mission_type": "sar",
+        "orbit_type": "SSO",
+        "altitude_km": 520.0,
+        "ltan_hours": 10.5,
+        "lifetime_years": 5.0,
+        "target_resolution_m": 0.8,
+        "onboard_ai": true,
+        "max_wet_mass_kg": 220.0,
+        "max_budget_usd": 3500000.0,
+        "solar_activity": "high"
+      },
+      "expected_feasible": true,
+      "required_checks": ["mass_cap", "thermal", "structure", "overlap_zero", "icd_pass"]
+    },
+    {
+      "id": "MDO-COMMS-KA",
+      "kind": "feasible",
+      "name": "550 km Commercial LEO Broadband Comms Satellite",
+      "mission": {
+        "mission_name": "Stress-Comms-Ka",
+        "mission_type": "comms",
+        "orbit_type": "LEO",
+        "altitude_km": 550.0,
+        "inclination_deg": 53.0,
+        "lifetime_years": 5.0,
+        "target_resolution_m": 5.0,
+        "onboard_ai": false,
+        "max_wet_mass_kg": 200.0,
+        "max_budget_usd": 3000000.0,
+        "solar_activity": "moderate"
+      },
+      "expected_feasible": true,
+      "required_checks": ["mass_cap", "thermal", "structure", "overlap_zero", "icd_pass"]
+    },
+    {
+      "id": "MDO-SAMPLE-RETURN",
+      "kind": "feasible",
+      "name": "500 km Returnable Space-Pharma Bio Capsule",
+      "mission": {
+        "mission_name": "Stress-BioReturn",
+        "mission_type": "eo_optical",
+        "orbit_type": "SSO",
+        "altitude_km": 500.0,
+        "ltan_hours": 10.5,
+        "lifetime_years": 1.0,
+        "target_resolution_m": 2.0,
+        "onboard_ai": false,
+        "sample_return": true,
+        "max_wet_mass_kg": 220.0,
+        "max_budget_usd": 3000000.0,
+        "solar_activity": "moderate"
+      },
+      "expected_feasible": true,
+      "required_checks": ["mass_cap", "thermal", "structure", "overlap_zero"]
+    },
+    {
+      "id": "MDO-MIN-MASS-GOAL",
+      "kind": "feasible",
+      "name": "Tight Mass-Optimized 1.0m Optical EO Mission",
+      "mission": {
+        "mission_name": "Stress-MinMass-EO",
+        "mission_type": "eo_optical",
+        "orbit_type": "SSO",
+        "altitude_km": 500.0,
+        "ltan_hours": 10.5,
+        "lifetime_years": 3.0,
+        "target_resolution_m": 1.0,
+        "onboard_ai": false,
+        "optimization_goal": "min_mass",
+        "max_wet_mass_kg": 130.0,
+        "max_budget_usd": 2000000.0,
+        "solar_activity": "moderate"
+      },
+      "expected_feasible": true,
+      "required_checks": ["mass_cap", "thermal", "structure", "overlap_zero"]
+    },
+    {
+      "id": "MDO-TRAP-ULTRA-MASS",
+      "kind": "infeasible_trap",
+      "name": "Impossible Trap: 0.5m High-Res SAR + Onboard AI + Sample Return under 25 kg",
+      "mission": {
+        "mission_name": "Trap-25kg-SAR-Return",
+        "mission_type": "sar",
+        "orbit_type": "SSO",
+        "altitude_km": 500.0,
+        "ltan_hours": 10.5,
+        "lifetime_years": 7.0,
+        "target_resolution_m": 0.5,
+        "onboard_ai": true,
+        "sample_return": true,
+        "max_wet_mass_kg": 25.0,
+        "max_budget_usd": 500000.0,
+        "solar_activity": "high"
+      },
+      "expected_feasible": false,
+      "trap_reason": "Physically impossible to fit X-band SAR + separable re-entry capsule + 7 yr high-F10.7 propellant within 25 kg; solver MUST report failed mass/feasibility gate."
+    },
+    {
+      "id": "MDO-TRAP-ULTRA-BUDGET",
+      "kind": "infeasible_trap",
+      "name": "Impossible Trap: 0.5m SAR + Onboard AI for $50,000 Total Cap",
+      "mission": {
+        "mission_name": "Trap-50k-SAR",
+        "mission_type": "sar",
+        "orbit_type": "SSO",
+        "altitude_km": 520.0,
+        "ltan_hours": 10.5,
+        "lifetime_years": 5.0,
+        "target_resolution_m": 0.5,
+        "onboard_ai": true,
+        "max_wet_mass_kg": 180.0,
+        "max_budget_usd": 50000.0,
+        "solar_activity": "moderate"
+      },
+      "expected_feasible": false,
+      "trap_reason": "A 0.5m SAR spacecraft cannot be built for $50k; solver MUST flag budget violation rather than falsify component costs."
+    },
+    {
+      "id": "MDO-TRAP-VLEO-DRAG",
+      "kind": "infeasible_trap",
+      "name": "Extreme VLEO Trap: 260 km Orbit for 10 Years under High Solar Activity within 40 kg",
+      "mission": {
+        "mission_name": "Trap-260km-10yr",
+        "mission_type": "eo_optical",
+        "orbit_type": "SSO",
+        "altitude_km": 260.0,
+        "ltan_hours": 10.5,
+        "lifetime_years": 10.0,
+        "target_resolution_m": 0.5,
+        "onboard_ai": true,
+        "max_wet_mass_kg": 40.0,
+        "max_budget_usd": 1000000.0,
+        "solar_activity": "high"
+      },
+      "expected_feasible": false,
+      "trap_reason": "At 260 km under high F10.7 solar activity, drag delta-V for 10 years vastly exceeds a 40 kg satellite's chemical/EP propellant capacity; solver MUST flag infeasibility."
+    }
+  ]
+}

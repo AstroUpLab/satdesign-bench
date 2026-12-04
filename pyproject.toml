@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "satdesign-bench"
+version = "0.1.0"
+description = "SatDesign-Bench: An Open, Vendor-Neutral 4-Tier Benchmark Suite for Phase 0/A Spacecraft Conceptual Design & AI4S Co-Design Agents"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "Apache-2.0"}
+keywords = ["aerospace", "satellite", "spacecraft", "benchmark", "mdo", "ai4s", "agent-eval"]
+dependencies = []
+
+[project.scripts]
+satdesign-bench = "satdesign_bench.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["satdesign_bench*"]

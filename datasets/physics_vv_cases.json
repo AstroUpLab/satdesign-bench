@@ -1,0 +1,99 @@
+{
+  "suite": "SatDesign-Bench L1 Physics V&V Reference Cases",
+  "version": "0.1.0",
+  "references": [
+    "Vallado, Fundamentals of Astrodynamics and Applications (4th ed.)",
+    "Wertz, Everett & Puschell, Space Mission Engineering: The New SMAD",
+    "Gilmore, Spacecraft Thermal Control Handbook Vol. I (2nd ed.)",
+    "ECSS-E-HB-31-01A Thermal Design Handbook",
+    "ITU-R P.618-13 Propagation Data and Prediction Methods for Earth-Space Systems"
+  ],
+  "orbit_vv_cases": [
+    {
+      "id": "VV-ORB-SSO500",
+      "name": "500 km Sun-Synchronous Orbit (10:30 LTAN)",
+      "mission": {
+        "mission_name": "VV-SSO-500",
+        "mission_type": "eo_optical",
+        "orbit_type": "SSO",
+        "altitude_km": 500.0,
+        "ltan_hours": 10.5,
+        "lifetime_years": 5.0,
+        "target_resolution_m": 1.0,
+        "solar_activity": "moderate"
+      },
+      "tolerances": {
+        "inclination_deg_abs": 0.15,
+        "period_min_rel_pct": 0.5,
+        "eclipse_fraction_abs": 0.04
+      }
+    },
+    {
+      "id": "VV-ORB-SSO700",
+      "name": "700 km Sun-Synchronous Orbit (Dawn-Dusk 06:00 LTAN)",
+      "mission": {
+        "mission_name": "VV-SSO-700-DD",
+        "mission_type": "sar",
+        "orbit_type": "SSO",
+        "altitude_km": 700.0,
+        "ltan_hours": 6.0,
+        "lifetime_years": 5.0,
+        "target_resolution_m": 1.0,
+        "solar_activity": "moderate"
+      },
+      "tolerances": {
+        "inclination_deg_abs": 0.15,
+        "period_min_rel_pct": 0.5,
+        "eclipse_fraction_abs": 0.08
+      }
+    },
+    {
+      "id": "VV-ORB-LEO420",
+      "name": "420 km Inclined LEO (51.6 deg, High Solar Activity)",
+      "mission": {
+        "mission_name": "VV-LEO-420",
+        "mission_type": "eo_optical",
+        "orbit_type": "LEO",
+        "altitude_km": 420.0,
+        "inclination_deg": 51.6,
+        "ltan_hours": 10.5,
+        "lifetime_years": 3.0,
+        "target_resolution_m": 1.0,
+        "solar_activity": "high"
+      },
+      "tolerances": {
+        "inclination_deg_abs": 0.1,
+        "period_min_rel_pct": 0.5,
+        "eclipse_fraction_abs": 0.04
+      }
+    }
+  ],
+  "solar_cycle_monotonicity_pair": {
+    "id": "VV-DRAG-F107",
+    "name": "Propellant Delta-V must strictly increase from Low -> Moderate -> High Solar Activity at 450 km",
+    "base_mission": {
+      "mission_name": "VV-Drag-Monotonic",
+      "mission_type": "eo_optical",
+      "orbit_type": "SSO",
+      "altitude_km": 450.0,
+      "ltan_hours": 10.5,
+      "lifetime_years": 5.0,
+      "target_resolution_m": 1.0
+    },
+    "min_high_to_low_dv_ratio": 1.5
+  },
+  "thermal_solar_wing_bounds": {
+    "id": "VV-THERM-SA",
+    "name": "Deployable GaAs Solar Wing Two-Sided Radiative Equilibrium (Gilmore Ch. 2)",
+    "expected_hot_c_range": [45.0, 95.0],
+    "expected_cold_c_range": [-125.0, -45.0],
+    "note": "Two-sided GaAs wing under 1414 W/m^2 sunlit and LEO eclipse (covers both transient 35-min eclipse ~ -70 C and steady-state deep eclipse ~ -118 C)."
+  },
+  "geometry_and_mass_conservation": {
+    "id": "VV-CONS-MASS-GEOM",
+    "name": "Mass Budget Sum Conservation & Independent 3D AABB Overlap / CoM Verification",
+    "max_mass_sum_error_pct": 1.0,
+    "max_overlap_volume_cm3": 0.5,
+    "max_com_discrepancy_mm": 5.0
+  }
+}

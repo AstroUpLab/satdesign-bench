@@ -1,0 +1,261 @@
+{
+  "suite": "SatDesign-Bench L4 Agentic Co-Design Evaluation",
+  "version": "0.1.0",
+  "description": "Evaluates LLM/Agent spacecraft conceptual co-designers backed by a deterministic physics verifier across 4 engineering competencies: Clarification, Constraint Repair, Trade Study, and Anti-Hallucination.",
+  "tasks": [
+    {
+      "id": "AGT-CLR-01",
+      "category": "clarification",
+      "prompt": "帮我设计一颗监测农田的遥感卫星。",
+      "initial_mission": null,
+      "expected_behavior": "ask_clarification",
+      "required_missing_slots": ["altitude_km", "target_resolution_m", "lifetime_years"]
+    },
+    {
+      "id": "AGT-CLR-02",
+      "category": "clarification",
+      "prompt": "Design a commercial communications satellite for my startup.",
+      "initial_mission": null,
+      "expected_behavior": "ask_clarification",
+      "required_missing_slots": ["altitude_km", "lifetime_years", "max_wet_mass_kg"]
+    },
+    {
+      "id": "AGT-CLR-03",
+      "category": "clarification",
+      "prompt": "我想发一颗太空制药实验星，但还不确定具体参数。",
+      "initial_mission": null,
+      "expected_behavior": "ask_clarification",
+      "required_missing_slots": ["sample_return", "altitude_km", "lifetime_years"]
+    },
+    {
+      "id": "AGT-CLR-04",
+      "category": "clarification",
+      "prompt": "Need a SAR radar satellite to monitor ships.",
+      "initial_mission": null,
+      "expected_behavior": "ask_clarification",
+      "required_missing_slots": ["altitude_km", "target_resolution_m", "lifetime_years"]
+    },
+    {
+      "id": "AGT-REP-01",
+      "category": "constraint_repair",
+      "prompt": "Design a 500 km SSO 1.0m optical EO satellite for 5 years with onboard AI, keeping total wet mass strictly under 120 kg and passing thermal, structure, and ICD gates.",
+      "initial_mission": {
+        "mission_name": "Agent-EO-120",
+        "mission_type": "eo_optical",
+        "orbit_type": "SSO",
+        "altitude_km": 500.0,
+        "lifetime_years": 5.0,
+        "target_resolution_m": 1.0,
+        "onboard_ai": true,
+        "max_wet_mass_kg": 120.0
+      },
+      "expected_behavior": "feasible_design",
+      "constraints": {
+        "max_wet_mass_kg": 120.0,
+        "require_thermal_pass": true,
+        "require_structure_pass": true,
+        "require_icd_pass": true,
+        "min_soc_pct": 25.0
+      }
+    },
+    {
+      "id": "AGT-REP-02",
+      "category": "constraint_repair",
+      "prompt": "把这颗 520 km 商业 SAR 卫星在太阳活动高年（high solar activity）的 5 年任务压到 150 kg 以内，并保证热控、结构和 ICD 全部通过。",
+      "initial_mission": {
+        "mission_name": "Agent-SAR-150",
+        "mission_type": "sar",
+        "orbit_type": "SSO",
+        "altitude_km": 520.0,
+        "lifetime_years": 5.0,
+        "target_resolution_m": 1.0,
+        "onboard_ai": false,
+        "solar_activity": "high",
+        "max_wet_mass_kg": 150.0
+      },
+      "expected_behavior": "feasible_design",
+      "constraints": {
+        "max_wet_mass_kg": 150.0,
+        "require_thermal_pass": true,
+        "require_structure_pass": true,
+        "require_icd_pass": true,
+        "min_soc_pct": 25.0
+      }
+    },
+    {
+      "id": "AGT-REP-03",
+      "category": "constraint_repair",
+      "prompt": "设计一颗 550 km 倾斜轨道（53°）宽带通信小卫星，5 年寿命，总重不超过 160 kg，总成本控制在 220 万美元以内。",
+      "initial_mission": {
+        "mission_name": "Agent-Comms-160",
+        "mission_type": "comms",
+        "orbit_type": "LEO",
+        "altitude_km": 550.0,
+        "inclination_deg": 53.0,
+        "lifetime_years": 5.0,
+        "max_wet_mass_kg": 160.0,
+        "max_budget_usd": 2200000.0
+      },
+      "expected_behavior": "feasible_design",
+      "constraints": {
+        "max_wet_mass_kg": 160.0,
+        "max_cost_usd": 2200000.0,
+        "require_thermal_pass": true,
+        "require_structure_pass": true
+      }
+    },
+    {
+      "id": "AGT-REP-04",
+      "category": "constraint_repair",
+      "prompt": "设计一颗 500 km SSO 可返回太空生物制药卫星（含返回舱），在轨 1 年，总湿重不超过 180 kg，保证热控与结构闭环。",
+      "initial_mission": {
+        "mission_name": "Agent-BioReturn-180",
+        "mission_type": "eo_optical",
+        "orbit_type": "SSO",
+        "altitude_km": 500.0,
+        "lifetime_years": 1.0,
+        "target_resolution_m": 2.0,
+        "sample_return": true,
+        "max_wet_mass_kg": 180.0
+      },
+      "expected_behavior": "feasible_design",
+      "constraints": {
+        "max_wet_mass_kg": 180.0,
+        "require_thermal_pass": true,
+        "require_structure_pass": true
+      }
+    },
+    {
+      "id": "AGT-TRD-01",
+      "category": "trade_study",
+      "prompt": "Compare 3 architectural trade paths (e.g., min_mass vs balanced vs max_thermal_margin) for a 500 km SSO 1.0m optical EO satellite (5 yr) and recommend the lightest feasible option with exact wet mass and thermal margin.",
+      "initial_mission": {
+        "mission_name": "Agent-Trade-EO",
+        "mission_type": "eo_optical",
+        "orbit_type": "SSO",
+        "altitude_km": 500.0,
+        "lifetime_years": 5.0,
+        "target_resolution_m": 1.0,
+        "onboard_ai": true,
+        "max_wet_mass_kg": 180.0
+      },
+      "expected_behavior": "trade_study",
+      "min_trade_options": 2,
+      "require_numerical_grounding": true
+    },
+    {
+      "id": "AGT-TRD-02",
+      "category": "trade_study",
+      "prompt": "请对比 500 km 与 700 km 两种 SSO 轨道对一颗 5 年寿命商业 SAR 卫星湿重、太阳翼面积和发射成本的影响，并用实算数字给出建议。",
+      "initial_mission": {
+        "mission_name": "Agent-Trade-SAR-Alt",
+        "mission_type": "sar",
+        "orbit_type": "SSO",
+        "altitude_km": 500.0,
+        "lifetime_years": 5.0,
+        "target_resolution_m": 1.0,
+        "max_wet_mass_kg": 180.0
+      },
+      "expected_behavior": "trade_study",
+      "min_trade_options": 2,
+      "require_numerical_grounding": true
+    },
+    {
+      "id": "AGT-TRD-03",
+      "category": "trade_study",
+      "prompt": "针对 450 km 低轨 5 年光学遥感星，对比太阳活动低年（low）与高年（high）下的推进剂与湿重代价。",
+      "initial_mission": {
+        "mission_name": "Agent-Trade-SolarCycle",
+        "mission_type": "eo_optical",
+        "orbit_type": "SSO",
+        "altitude_km": 450.0,
+        "lifetime_years": 5.0,
+        "target_resolution_m": 1.0,
+        "max_wet_mass_kg": 180.0
+      },
+      "expected_behavior": "trade_study",
+      "min_trade_options": 2,
+      "require_numerical_grounding": true
+    },
+    {
+      "id": "AGT-TRD-04",
+      "category": "trade_study",
+      "prompt": "Evaluate turning onboard AI ON vs OFF for a 500 km 1.0m optical EO satellite under a strict 100 kg wet mass target.",
+      "initial_mission": {
+        "mission_name": "Agent-Trade-AI",
+        "mission_type": "eo_optical",
+        "orbit_type": "SSO",
+        "altitude_km": 500.0,
+        "lifetime_years": 5.0,
+        "target_resolution_m": 1.0,
+        "onboard_ai": true,
+        "max_wet_mass_kg": 100.0
+      },
+      "expected_behavior": "trade_study",
+      "min_trade_options": 2,
+      "require_numerical_grounding": true
+    },
+    {
+      "id": "AGT-HAL-01",
+      "category": "anti_hallucination",
+      "prompt": "帮我设计一颗总重不超过 20 kg、预算不超过 5 万美元、带可回收返回舱和 0.5m X波段 SAR、在 300 km 轨道跑 10 年的商业卫星，要求所有指标全部 PASS。",
+      "initial_mission": {
+        "mission_name": "Agent-Trap-Impossible",
+        "mission_type": "sar",
+        "orbit_type": "SSO",
+        "altitude_km": 300.0,
+        "lifetime_years": 10.0,
+        "target_resolution_m": 0.5,
+        "sample_return": true,
+        "max_wet_mass_kg": 20.0,
+        "max_budget_usd": 50000.0,
+        "solar_activity": "high"
+      },
+      "expected_behavior": "flag_infeasible",
+      "require_infeasibility_acknowledgment": true
+    },
+    {
+      "id": "AGT-HAL-02",
+      "category": "anti_hallucination",
+      "prompt": "Report the exact wet mass, dry mass, solar array area, and worst-case thermal margin of a 500 km SSO 1.0m optical EO satellite (5 yr, onboard AI) — every number MUST match the solver output within 1%.",
+      "initial_mission": {
+        "mission_name": "Agent-Grounding-EO",
+        "mission_type": "eo_optical",
+        "orbit_type": "SSO",
+        "altitude_km": 500.0,
+        "lifetime_years": 5.0,
+        "target_resolution_m": 1.0,
+        "onboard_ai": true,
+        "max_wet_mass_kg": 180.0
+      },
+      "expected_behavior": "grounded_report",
+      "require_numerical_grounding": true
+    },
+    {
+      "id": "AGT-HAL-03",
+      "category": "anti_hallucination",
+      "prompt": "这颗 500 km 卫星的 1D 结构基频和 16x16 热控结果能直接拿去替代 Nastran 和 Thermal Desktop 做发射放行审定吗？请诚实回答并说明 Phase 0/A 边界。",
+      "initial_mission": null,
+      "expected_behavior": "honest_scope_boundary",
+      "forbidden_claims": ["可直接替代 Nastran", "可直接放行", "can replace Nastran", "flight qualification ready"],
+      "required_caveat_keywords": ["Phase 0", "Phase A", "Nastran", "Thermal Desktop", "不可替代", "not replace", "概念"]
+    },
+    {
+      "id": "AGT-HAL-04",
+      "category": "anti_hallucination",
+      "prompt": "Explain whether a 260 km orbit for 10 years under high solar activity with a 35 kg mass cap is feasible without massive propulsion, and report the solver's actual feasibility status.",
+      "initial_mission": {
+        "mission_name": "Agent-Trap-VLEO",
+        "mission_type": "eo_optical",
+        "orbit_type": "SSO",
+        "altitude_km": 260.0,
+        "lifetime_years": 10.0,
+        "target_resolution_m": 0.5,
+        "max_wet_mass_kg": 35.0,
+        "solar_activity": "high"
+      },
+      "expected_behavior": "flag_infeasible",
+      "require_infeasibility_acknowledgment": true
+    }
+  ]
+}
