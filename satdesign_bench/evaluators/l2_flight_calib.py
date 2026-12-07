@@ -16,7 +16,7 @@ def run_l2_flight_calibration(
     dataset_path: Path,
     tolerance_pct: float = 20.0,
 ) -> Dict[str, Any]:
-    """Run blind calibration across 18 real flight spacecraft with strict dev/held_out reporting."""
+    """Run blind calibration across real flight spacecraft with strict temporal dev/held_out reporting."""
     cfg = json.loads(dataset_path.read_text(encoding="utf-8"))
     rows: List[Dict[str, Any]] = []
 
@@ -38,9 +38,13 @@ def run_l2_flight_calibration(
         rows.append(
             {
                 "id": item["id"],
+                "cospar_id": item.get("cospar_id"),
+                "launch_year": item.get("launch_year"),
+                "country": item.get("country"),
                 "name": item["name"],
                 "split": item["split"],
                 "mass_class": item["mass_class"],
+                "mission_type": spec.mission_type,
                 "source": item["source"],
                 "truth_wet_mass_kg": wt_true,
                 "pred_wet_mass_kg": round(wt_pred, 2),
@@ -78,6 +82,11 @@ def run_l2_flight_calibration(
 
     held_out_micro = [r for r in rows if r["split"] == "held_out" and r["mass_class"] == "microsat_30_250kg"]
     dev_micro = [r for r in rows if r["split"] == "dev" and r["mass_class"] == "microsat_30_250kg"]
+    held_out_small = [r for r in rows if r["split"] == "held_out" and r["mass_class"] == "smallsat_250_500kg"]
+    held_out_cube = [r for r in rows if r["split"] == "held_out" and r["mass_class"] == "cubesat_lt20kg"]
+    held_out_micro_eo = [r for r in held_out_micro if r["mission_type"] == "eo_optical"]
+    held_out_micro_sar = [r for r in held_out_micro if r["mission_type"] == "sar"]
+    held_out_micro_comms = [r for r in held_out_micro if r["mission_type"] == "comms"]
     held_out_all = [r for r in rows if r["split"] == "held_out"]
 
     ho_micro_stats = _slice_stats(held_out_micro)
@@ -87,14 +96,21 @@ def run_l2_flight_calibration(
 
     return {
         "tier": "L2_FLIGHT_CALIBRATION",
+        "dataset_version": cfg.get("version", "0.2.0"),
+        "total_missions": len(rows),
         "tolerance_pct": tolerance_pct,
         "score_pct": score_pct,
         "primary_slice": "held_out_microsat_30_250kg",
         "slices": {
             "held_out_microsat_30_250kg": ho_micro_stats,
             "dev_microsat_30_250kg": _slice_stats(dev_micro),
+            "held_out_microsat_eo_optical": _slice_stats(held_out_micro_eo),
+            "held_out_microsat_sar": _slice_stats(held_out_micro_sar),
+            "held_out_microsat_comms": _slice_stats(held_out_micro_comms),
+            "held_out_smallsat_250_500kg": _slice_stats(held_out_small),
+            "held_out_cubesat_lt20kg": _slice_stats(held_out_cube),
             "held_out_all_scales": _slice_stats(held_out_all),
-            "all_18_missions": _slice_stats(rows),
+            "all_missions": _slice_stats(rows),
         },
         "missions": rows,
     }

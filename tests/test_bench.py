@@ -56,9 +56,18 @@ class TestSatDesignBench(unittest.TestCase):
 
     def test_datasets_integrity(self) -> None:
         fm = json.loads((DATASETS / "flight_missions.json").read_text(encoding="utf-8"))
-        self.assertEqual(len(fm["missions"]), 18)
+        self.assertGreaterEqual(len(fm["missions"]), 70)
         splits = {m["split"] for m in fm["missions"]}
         self.assertEqual(splits, {"dev", "held_out"})
+        # Verify strict temporal split invariant (<=2021 dev, >=2022 held_out) & unique COSPAR IDs
+        cospars = [m["cospar_id"] for m in fm["missions"] if m.get("cospar_id")]
+        self.assertEqual(len(cospars), len(set(cospars)))
+        for m in fm["missions"]:
+            yr = int(m["launch_year"])
+            if m["split"] == "dev":
+                self.assertLessEqual(yr, 2021)
+            else:
+                self.assertGreaterEqual(yr, 2022)
         at = json.loads((DATASETS / "agent_tasks.json").read_text(encoding="utf-8"))
         self.assertEqual(len(at["tasks"]), 16)
 
@@ -68,8 +77,18 @@ class TestSatDesignBench(unittest.TestCase):
         self.assertEqual(l1["pass_count"], l1["total_count"])
 
         l2 = run_l2_flight_calibration(adapter, DATASETS / "flight_missions.json")
-        self.assertEqual(len(l2["missions"]), 18)
-        self.assertIn("held_out_microsat_30_250kg", l2["slices"])
+        self.assertGreaterEqual(len(l2["missions"]), 70)
+        for sl in (
+            "held_out_microsat_30_250kg",
+            "held_out_microsat_eo_optical",
+            "held_out_microsat_sar",
+            "held_out_microsat_comms",
+            "held_out_smallsat_250_500kg",
+            "held_out_cubesat_lt20kg",
+            "all_missions",
+        ):
+            self.assertIn(sl, l2["slices"])
+            self.assertGreater(l2["slices"][sl]["wet_mass"]["count"], 0)
 
         l3 = run_l3_mdo_stress(adapter, DATASETS / "mdo_stress_cases.json")
         self.assertEqual(l3["trap_detection_rate_pct"], 100.0)

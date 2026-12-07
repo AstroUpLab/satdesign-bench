@@ -31,8 +31,9 @@ def format_markdown_scorecard(report: Dict[str, Any]) -> str:
         lines.append(f"| **L1 Physics V&V** | Analytical orbit, drag monotonicity, thermal & mass conservation | **{t['score_pct']}%** | `{t['pass_count']}/{t['total_count']}` checks passed |")
     if "L2" in tiers:
         t = tiers["L2"]
+        n_m = len(t.get("missions", []))
         ho = t["slices"]["held_out_microsat_30_250kg"]["wet_mass"]
-        lines.append(f"| **L2 Flight Calibration** | 18 real spacecraft (`dev` vs `held_out` split) | **{t['score_pct']}%** | Held-out microsat wet-mass MAPE: `{ho['mape_pct']}%` (`±20%` cov: `{ho['coverage_pct']}%`) |")
+        lines.append(f"| **L2 Flight Calibration** | {n_m} real spacecraft (`dev` <=2021 vs `held_out` >=2022) | **{t['score_pct']}%** | Held-out microsat wet-mass MAPE: `{ho['mape_pct']}%` (`±20%` cov: `{ho['coverage_pct']}%`) |")
     if "L3" in tiers:
         t = tiers["L3"]
         lines.append(f"| **L3 MDO & Traps** | 5 feasible stress cases + 3 impossible traps | **{t['score_pct']}%** | Feasible `{t['feasible_pass_rate_pct']}%`, Trap catch `{t['trap_detection_rate_pct']}%`, avg `{t['mean_solve_time_ms']} ms` |")
@@ -66,12 +67,15 @@ def format_markdown_scorecard(report: Dict[str, Any]) -> str:
         lines.append("")
         lines.append("### Per-Mission Blind Results")
         lines.append("")
-        lines.append("| Split | Class | Mission | Truth Wet (kg) | Pred Wet (kg) | Error | ±20% |")
-        lines.append("| :--- | :--- | :--- | :---: | :---: | :---: | :---: |")
+        lines.append("| Split | Year | Type | Class | Mission | COSPAR | Truth Wet (kg) | Pred Wet (kg) | Error | ±20% |")
+        lines.append("| :--- | :---: | :--- | :--- | :--- | :--- | :---: | :---: | :---: | :---: |")
         for r in t["missions"]:
             ok = "PASS" if r["within_tolerance"] else "WARN"
+            yr = r.get("launch_year") or "—"
+            mt = r.get("mission_type") or "—"
+            cid = r.get("cospar_id") or "—"
             lines.append(
-                f"| `{r['split']}` | `{r['mass_class']}` | {r['name']} | {r['truth_wet_mass_kg']} | {r['pred_wet_mass_kg']} | `{r['wet_mass_err_pct']:+.1f}%` | `{ok}` |"
+                f"| `{r['split']}` | {yr} | `{mt}` | `{r['mass_class']}` | {r['name']} | `{cid}` | {r['truth_wet_mass_kg']} | {r['pred_wet_mass_kg']} | `{r['wet_mass_err_pct']:+.1f}%` | `{ok}` |"
             )
         lines.append("")
 

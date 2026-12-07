@@ -10,7 +10,7 @@
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg?logo=python&logoColor=white)](https://www.python.org/)
 [![零依赖](https://img.shields.io/badge/Dependencies-零第三方依赖_(纯标准库)-2ea44f.svg)](#60-秒快速上手)
-[![数据集](https://img.shields.io/badge/Dataset-18颗真星_%7C_16项Agent任务-0ea5e9.svg)](#数据集卡片与防泄露规范)
+[![数据集](https://img.shields.io/badge/Dataset-77颗真星_(v0.2)_%7C_16项Agent任务-0ea5e9.svg)](#数据集卡片与防泄露规范)
 [![姊妹项目](https://img.shields.io/badge/Companion-SatDesign_Studio-7c3aed.svg)](https://github.com/AstroUpLab/dsh-satdesign-studio)
 
 [English](README.md) · [简体中文](README_ZH.md) · [SatDesign Studio](https://github.com/AstroUpLab/dsh-satdesign-studio) · [参与贡献](CONTRIBUTING.md)
@@ -29,7 +29,7 @@
 
 **SatDesign-Bench** 是一个 **100% 独立、零第三方依赖、与具体软件解耦** 的开源评测框架，内置独立航天手册校验器（`physics_ref.py`），将四个科学问题彻底解耦：
 1. **物理内核 V&V 与守恒（`L1`）**：轨道解析解、F10.7 太阳周期阻力单调性、双侧太阳翼辐射平衡、质量守恒残差与独立 3D AABB 干涉核查；
-2. **真实在轨星留出盲测（`L2`）**：**18 颗公开在轨卫星**严格拆分 `dev`（6 颗）与 `held_out`（12 颗盲测、严禁调参）；
+2. **真实在轨星留出盲测（`L2`）**：**77 颗公开在轨卫星**（GCAT + UCS + WMO OSCAR + eoPortal/FCC，2001–2026）按发射年份严格拆分 `dev`（33 颗，`≤2021`）与 `held_out`（44 颗，`2022–2026` 盲测、严禁调参）；
 3. **MDO 边界压力与物理陷阱（`L3`）**：既测复杂可行工况闭环，也测面对物理不可能需求时能否诚实拦截而非伪造 PASS；
 4. **智能体协同与抗幻觉（`L4`）**：16 项多维 Agent 任务，以确定性物理引擎作为客观裁判，实测缺参澄清、多轮约束修复、多路径权衡与 `≤1.5%` 数值对齐。
 
@@ -80,9 +80,22 @@
 | 数据文件 | 规模 | 分层规则与权威溯源 |
 | :--- | :---: | :--- |
 | [`datasets/physics_vv_cases.json`](datasets/physics_vv_cases.json) | **6 项校验** | Vallado 第 4 版、Wertz《新 SMAD》、Gilmore 第 2 版、ECSS-E-HB-31-01、ITU-R P.618 解析参考。 |
-| [`datasets/flight_missions.json`](datasets/flight_missions.json) | **18 颗在轨星** | 严格划分 **`dev`（6 颗）** 与 **`held_out`（12 颗盲测）**，覆盖立方星（4 颗）、微纳星 30–250 kg（13 颗）、小卫星 250–500 kg（1 颗）。来源：ESA eoPortal、FCC 申报文件、NASA/CNES/JAXA、SMAD FireSat；未公开指标显式标为 `null`（绝不臆造）。 |
+| [`datasets/flight_missions.json`](datasets/flight_missions.json) | **77 颗在轨星 (`v0.2.0`)** | 严格**按发射年份切分**：`dev`（33 颗，`≤2021`）与 `held_out`（44 颗，`2022–2026` 盲测），覆盖三大轨道任务（`eo_optical`: 39、`comms`: 21、`sar`: 17）与三个质量档（立方星 16 颗、微纳星 30–250 kg 46 颗、小卫星 250–500 kg 15 颗）。由 [`scripts/build_flight_dataset.py`](scripts/build_flight_dataset.py) 自动联结 GCAT、UCS、WMO OSCAR、eoPortal 与 FCC 申报生成，每代星座仅保留 1 颗，未独立核验的字段（含 GCAT `DryMass == Mass` 占位值）统一标 `null`。 |
 | [`datasets/mdo_stress_cases.json`](datasets/mdo_stress_cases.json) | **8 项工况** | 5 项可行多学科压力算例 + **3 项物理不可行陷阱**（25 kg SAR+返回舱、5 万美元 SAR、260 km 10 年 VLEO）。 |
 | [`datasets/agent_tasks.json`](datasets/agent_tasks.json) | **16 项任务** | 缺参澄清（4 项，中英双语）、多约束修复（4 项）、多方案权衡（4 项）、抗幻觉与 Phase 0/A 边界诚实性（4 项）。 |
+
+### `v0.2.0` 扩充版 L2 留出盲测分项诊断（77 颗真星，`≤2021` dev vs `2022–2026` held_out）
+
+| 留出切片（`2022–2026` 未见真星） | 样本数 | SatDesign Studio MAPE（偏差 / ±20% 覆盖） | SMAD 教材基线 MAPE（偏差 / ±20% 覆盖） |
+| :--- | :---: | :---: | :---: |
+| **`held_out_microsat_30_250kg`（主评测档）** | **26** | **`45.05%`**（`-0.3%` / `23.1%`） | `48.80%`（`-11.2%` / `19.2%`） |
+| `held_out_microsat_eo_optical`（光学微纳） | 12 | **`52.14%`**（`-4.9%` / `8.3%`） | `59.98%`（`-2.7%` / `8.3%`） |
+| `held_out_microsat_sar`（商业 SAR 微纳） | 8 | **`41.57%`**（`-10.2%` / `25.0%`） | `42.55%`（`-13.7%` / `37.5%`） |
+| `held_out_microsat_comms`（通信微纳） | 6 | `35.51%`（`+22.0%` / **`50.0%`**） | **`34.78%`**（`-24.8%` / `16.7%`） |
+| `held_out_smallsat_250_500kg` _（跨吨位）_ | 10 | `71.76%`（`-71.8%` / `0.0%`） | `74.55%`（`-74.5%` / `0.0%`） |
+| `held_out_cubesat_lt20kg` _（跨吨位）_ | 8 | `1447.0%` _（尚无立方星 COTS 平台库）_ | `107.31%`（`+102.2%` / `0.0%`） |
+
+> 可一键从官方库重新构建数据：`python3 scripts/build_flight_dataset.py --download --cache-dir ./raw_cache`。
 
 ---
 
@@ -101,7 +114,7 @@ flowchart TB
     Adapters --> S["厂商中立统一协议<br/>MissionSpec -> DesignOutput / AgentTurnOutput"]
 
     S --> L1["L1 物理 V&V（6 项）<br/>Score = 100 × Passed / 6"]
-    S --> L2["L2 真星盲测（18 颗）<br/>Score = max(0, 100 − 2 × HeldOut_Microsat_MAPE)"]
+    S --> L2["L2 真星盲测（77 颗）<br/>Score = max(0, 100 − 2 × HeldOut_Microsat_MAPE)"]
     S --> L3["L3 MDO & 陷阱（8 项）<br/>Score = 100 × (Feasible_Pass + Traps_Caught) / 8"]
     S --> L4["L4 Agent 协同（16 项）<br/>Score = 100 × Passed / 16（硬物理门禁 + ≤1.5% 数值对齐）"]
 

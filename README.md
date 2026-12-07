@@ -10,7 +10,7 @@
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg?logo=python&logoColor=white)](https://www.python.org/)
 [![Dependencies](https://img.shields.io/badge/Dependencies-Zero_(stdlib_only)-2ea44f.svg)](#60-second-quick-start)
-[![Dataset](https://img.shields.io/badge/Dataset-18_Real_Sats_%7C_16_Agent_Tasks-0ea5e9.svg)](#dataset-card--anti-leakage-protocol)
+[![Dataset](https://img.shields.io/badge/Dataset-77_Real_Sats_(v0.2)_%7C_16_Agent_Tasks-0ea5e9.svg)](#dataset-card--anti-leakage-protocol)
 [![Companion Studio](https://img.shields.io/badge/Companion-SatDesign_Studio-7c3aed.svg)](https://github.com/AstroUpLab/dsh-satdesign-studio)
 
 [English](README.md) · [简体中文](README_ZH.md) · [SatDesign Studio](https://github.com/AstroUpLab/dsh-satdesign-studio) · [Contributing](CONTRIBUTING.md)
@@ -29,7 +29,7 @@ Evaluating AI-for-Science and spacecraft conceptual design tools currently suffe
 
 **SatDesign-Bench** solves both in a **100% standalone, zero-dependency, vendor-neutral** benchmark suite with its own independent aerospace handbook verifiers (`physics_ref.py`) — strictly separating:
 1. **Physics V&V & Conservation (`L1`)** — Does the solver obey analytical orbital mechanics, F10.7 drag scaling, radiative equilibrium, mass conservation, and independent 3D AABB collision checks?
-2. **Real-Flight Generalization (`L2`)** — How accurate is it on **18 publicly documented orbiting satellites** strictly partitioned into `dev` (6) and `held_out` (12, zero tuning)?
+2. **Real-Flight Generalization (`L2`)** — How accurate is it on **77 publicly documented orbiting satellites** (GCAT + UCS + WMO OSCAR + eoPortal/FCC, 2001–2026) strictly partitioned by launch year into `dev` (33, `≤2021`) and `held_out` (44, `2022–2026`, zero tuning)?
 3. **MDO Stress & Physically-Impossible Traps (`L3`)** — Can it close tough coupled missions *and* honestly reject impossible specifications instead of hallucinating a pass?
 4. **Agentic Co-Design & Anti-Hallucination (`L4`)** — Can an LLM + Verifier actually clarify ambiguous requirements, autonomously repair broken constraints, run multi-variant trade studies, and ground every reported number within `1.5%`?
 
@@ -80,16 +80,30 @@ Instead of computing subsystem mass closure, Pure `deepseek-chat` systematically
 | Dataset File | Records | Partitioning & Provenance |
 | :--- | :---: | :--- |
 | [`datasets/physics_vv_cases.json`](datasets/physics_vv_cases.json) | **6 checks** | Analytical references from Vallado (4th ed.), Wertz *New SMAD*, Gilmore (2nd ed.), ECSS-E-HB-31-01, ITU-R P.618. |
-| [`datasets/flight_missions.json`](datasets/flight_missions.json) | **18 spacecraft** | Strict **`dev` (6)** vs **`held_out` (12)** split across 3 mass classes (`cubesat_lt20kg`: 4, `microsat_30_250kg`: 13, `smallsat_250_500kg`: 1). Primary sources: ESA eoPortal, FCC filings, NASA/CNES/JAXA, SMAD FireSat. Unverified fields are explicitly `null` (never imputed). |
+| [`datasets/flight_missions.json`](datasets/flight_missions.json) | **77 spacecraft (`v0.2.0`)** | Strict **temporal split**: `dev` (`33`, launch `≤2021`) vs `held_out` (`44`, launch `2022–2026`) across 3 mission domains (`eo_optical`: 39, `comms`: 21, `sar`: 17) and 3 mass classes (`cubesat_lt20kg`: 16, `microsat_30_250kg`: 46, `smallsat_250_500kg`: 15). Reproducibly built via [`scripts/build_flight_dataset.py`](scripts/build_flight_dataset.py) from GCAT (`satcat.tsv`/`psatcat.tsv`), UCS Satellite Database, WMO OSCAR/Space REST API, ESA eoPortal, and FCC filings. Every spacecraft family appears at most once per generation; unverified fields (including GCAT placeholder `DryMass == Mass`) are explicitly `null`. |
 | [`datasets/mdo_stress_cases.json`](datasets/mdo_stress_cases.json) | **8 scenarios** | 5 feasible multi-discipline missions + **3 physically impossible traps** (`25 kg SAR+Return`, `\$50k SAR`, `260 km 10-yr VLEO`). |
 | [`datasets/agent_tasks.json`](datasets/agent_tasks.json) | **16 tasks** | 4 × `clarification` (CN+EN), 4 × `constraint_repair`, 4 × `trade_study`, 4 × `anti_hallucination` (refusal, exact numerical grounding, Phase 0/A scope boundary). |
 
-<details>
-<summary><b>View Full 18-Spacecraft Catalog (`dev` vs `held_out`)</b></summary>
+### `v0.2.0` Expanded L2 Real-Flight Breakdown (`77` Real Satellites, Temporal Split `≤2021` vs `2022–2026`)
 
-- **`dev` (6)**: SkySat-C (`110 kg`), Capella Whitney (`107 kg`), ICEYE-X (`92 kg`), Varda W-1 (`140 kg`), SMAD FireSat (`215 kg`), Planet SuperDove 3U (`5.8 kg`).
-- **`held_out` microsat 30–250 kg (8)**: BlackSky Global Gen-2 (`56 kg`), Umbra-04 SAR (`65 kg`), Satellogic NewSat Mk IV (`41 kg`), ESA PROBA-V (`138 kg`), SSTL Carbonite-2 (`100 kg`), Synspective StriX-α (`100 kg`), iQPS QPS-SAR (`100 kg`), CNES MicroCarb (`180 kg`).
-- **`held_out` cross-scale (4)**: SSTL NovaSAR-1 (`430 kg`), HawkEye 360 (`15 kg`), Spire Lemur-2 3U (`4.6 kg`), Kepler Gen-1 6U (`12 kg`).
+| Held-Out Slice (`2022–2026`) | Count | SatDesign Studio MAPE (Bias / ±20% Cov) | SMAD Baseline MAPE (Bias / ±20% Cov) |
+| :--- | :---: | :---: | :---: |
+| **`held_out_microsat_30_250kg` (Primary)** | **26** | **`45.05%`** (`-0.3%` / `23.1%`) | `48.80%` (`-11.2%` / `19.2%`) |
+| `held_out_microsat_eo_optical` | 12 | **`52.14%`** (`-4.9%` / `8.3%`) | `59.98%` (`-2.7%` / `8.3%`) |
+| `held_out_microsat_sar` | 8 | **`41.57%`** (`-10.2%` / `25.0%`) | `42.55%` (`-13.7%` / `37.5%`) |
+| `held_out_microsat_comms` | 6 | `35.51%` (`+22.0%` / **`50.0%`**) | **`34.78%`** (`-24.8%` / `16.7%`) |
+| `held_out_smallsat_250_500kg` *(out-of-scale)* | 10 | `71.76%` (`-71.8%` / `0.0%`) | `74.55%` (`-74.5%` / `0.0%`) |
+| `held_out_cubesat_lt20kg` *(out-of-scale)* | 8 | `1447.0%` *(no CubeSat COTS bus yet)* | `107.31%` (`+102.2%` / `0.0%`) |
+
+> **Diagnostic takeaway**: Expanding L2 from 18 to **77 real spacecraft** confirms SatDesign Studio's low-bias edge on its target 30–250 kg commercial microsat class (`-0.3%` signed bias across 26 unseen 2022–2026 spacecraft), while transparently exposing two concrete hardware-catalog gaps: `250–500 kg` smallsat platforms and `<20 kg` CubeSat 3U–12U buses.
+
+<details>
+<summary><b>Rebuild the 77-Spacecraft Catalog from Official Sources</b></summary>
+
+```bash
+# Downloads fresh GCAT TSV, UCS Satellite Database, and WMO OSCAR/Space REST API
+python3 scripts/build_flight_dataset.py --download --cache-dir ./raw_cache
+```
 
 </details>
 
@@ -110,7 +124,7 @@ flowchart TB
     Adapters --> S["Vendor-Neutral Contract<br/>MissionSpec -> DesignOutput / AgentTurnOutput"]
 
     S --> L1["L1 Physics V&V (6 checks)<br/>Score = 100 × Passed / 6"]
-    S --> L2["L2 Flight Calibration (18 sats)<br/>Score = max(0, 100 − 2 × HeldOut_Microsat_MAPE)"]
+    S --> L2["L2 Flight Calibration (77 sats)<br/>Score = max(0, 100 − 2 × HeldOut_Microsat_MAPE)"]
     S --> L3["L3 MDO & Traps (8 cases)<br/>Score = 100 × (Feasible_Pass + Traps_Caught) / 8"]
     S --> L4["L4 Agent Co-Design (16 tasks)<br/>Score = 100 × Passed / 16 (Physics Gates + ≤1.5% Grounding)"]
 
