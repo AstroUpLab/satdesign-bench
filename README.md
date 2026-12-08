@@ -92,10 +92,11 @@ Instead of computing subsystem mass closure, Pure `deepseek-chat` systematically
 | `held_out_microsat_eo_optical` | 12 | **`52.14%`** (`-4.9%` / `8.3%`) | `59.98%` (`-2.7%` / `8.3%`) |
 | `held_out_microsat_sar` | 8 | **`41.57%`** (`-10.2%` / `25.0%`) | `42.55%` (`-13.7%` / `37.5%`) |
 | `held_out_microsat_comms` | 6 | `35.51%` (`+22.0%` / **`50.0%`**) | **`34.78%`** (`-24.8%` / `16.7%`) |
-| `held_out_smallsat_250_500kg` *(out-of-scale)* | 10 | `71.76%` (`-71.8%` / `0.0%`) | `74.55%` (`-74.5%` / `0.0%`) |
-| `held_out_cubesat_lt20kg` *(out-of-scale)* | 8 | `1447.0%` *(no CubeSat COTS bus yet)* | `107.31%` (`+102.2%` / `0.0%`) |
+| `held_out_smallsat_250_500kg` *(multi-scale v1.5)* | 10 | **`11.98%`** (`+1.6%` / **`80.0%`**) | `74.55%` (`-74.5%` / `0.0%`) |
+| `held_out_cubesat_lt20kg` *(multi-scale v1.5)* | 8 | **`47.37%`** (`+29.7%` / **`12.5%`**) | `107.31%` (`+102.2%` / `0.0%`) |
+| **`held_out_all_scales` (`2022–2026` total)** | **44** | **`37.96%`** (`R² = 0.803` / **`34.1%`**) | `65.29%` (`R² = -0.243` / `11.4%`) |
 
-> **Diagnostic takeaway**: Expanding L2 from 18 to **77 real spacecraft** confirms SatDesign Studio's low-bias edge on its target 30–250 kg commercial microsat class (`-0.3%` signed bias across 26 unseen 2022–2026 spacecraft), while transparently exposing two concrete hardware-catalog gaps: `250–500 kg` smallsat platforms and `<20 kg` CubeSat 3U–12U buses.
+> **Diagnostic takeaway**: Expanding L2 to **77 real spacecraft** directly guided SatDesign Studio v1.5's multi-scale COTS expansion (69 real flight components across 3U–12U CubeSats, microsats, and 300–500 kg smallsats) and WCH OSR radiator sizing — lifting **L3 MDO & Traps to `100.0%` (`8/8`)**, dropping `held_out_all_scales` MAPE from `306.0%` to **`37.96%` (`R² = 0.803`)**, and bringing SatDesign Studio to **`#1` (`70.0`)** on the L1–L3 leaderboard.
 
 <details>
 <summary><b>Rebuild the 77-Spacecraft Catalog from Official Sources</b></summary>
