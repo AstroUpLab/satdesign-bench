@@ -160,9 +160,9 @@ python3 scripts/run_ab_experiment.py \
 ## 📖 引用与开源协议
 
 ```bibtex
-@software{astrouplab2026satdesignbench,
+@software{wang2026satdesignbench,
   title   = {SatDesign-Bench: An Open, Vendor-Neutral 4-Tier Benchmark Suite for Spacecraft Conceptual Design and AI4S Co-Design Agents},
-  author  = {AstroUpLab},
+  author  = {Zizhe Wang},
   year    = {2026},
   url     = {https://github.com/AstroUpLab/satdesign-bench},
   license = {Apache-2.0}

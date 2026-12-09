@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use SatDesign-Bench in your research or benchmark evaluations, please cite it as below."
+type: software
+title: "SatDesign-Bench: An Open, Vendor-Neutral 4-Tier Benchmark Suite for Spacecraft Conceptual Design and AI4S Co-Design Agents"
+authors:
+  - family-names: "Wang"
+    given-names: "Zizhe"
+year: 2026
+license: Apache-2.0
+repository-code: "https://github.com/AstroUpLab/satdesign-bench"
+url: "https://github.com/AstroUpLab/satdesign-bench"
