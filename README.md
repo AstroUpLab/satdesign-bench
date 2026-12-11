@@ -218,6 +218,19 @@ class MyOpenMDAOAdapter(SpacecraftDesignerAdapter):
 
 ---
 
+## 🌐 Astroup Lab Open-Source Ecosystem
+
+Explore our full suite of open-source projects for **AI-for-Spacecraft design, space embodied AI, and orbital manipulation** ([astroup.com](https://astroup.com)):
+
+| Project | Domain | Highlights & Paper | Stars |
+| :--- | :--- | :--- | :---: |
+| **[SatDesign-Bench](https://github.com/AstroUpLab/satdesign-bench)** *(this repo)* | AI4S Spacecraft Benchmark | Open 4-tier (`L1–L4`) benchmark for spacecraft MDO & AI4S co-design agents across 77 real orbiting satellites | [![Stars](https://img.shields.io/github/stars/AstroUpLab/satdesign-bench?style=flat-square)](https://github.com/AstroUpLab/satdesign-bench) |
+| **[SatDesign Studio](https://github.com/AstroUpLab/dsh-satdesign-studio)** | Spacecraft Conceptual Design | Zero-dependency Python + 60 FPS WebGL Phase 0/A smallsat workbench & `dsh` plugin (MDO, 16×16 thermal CAE, 8K Earth, STEP/STL) | [![Stars](https://img.shields.io/github/stars/AstroUpLab/dsh-satdesign-studio?style=flat-square)](https://github.com/AstroUpLab/dsh-satdesign-studio) |
+| **[CoMo-WM](https://github.com/AstroUpLab/CoMo-WM)** | Orbital Manipulation & World Models | Conservation-structured $SE(3)\times\mathfrak{se}(3)^*$ hybrid world model, label-free IC-CLS & $>1\,\text{kHz}$ `CoMo-GJM` ([arXiv:2612.14830](https://arxiv.org/abs/2612.14830)) | [![Stars](https://img.shields.io/github/stars/AstroUpLab/CoMo-WM?style=flat-square)](https://github.com/AstroUpLab/CoMo-WM) |
+| **[AstroBench](https://github.com/AstroUpLab/AstroBench)** | Space Manipulation Benchmark | Free-floating capture & ISS cabin manipulation benchmark (8,414 objects, 5 cabins, MELFI & RRM workcells; [arXiv:2610.31064](https://arxiv.org/abs/2610.31064)) | [![Stars](https://img.shields.io/github/stars/AstroUpLab/AstroBench?style=flat-square)](https://github.com/AstroUpLab/AstroBench) |
+
+---
+
 ## 📖 Citation
 
 ```bibtex
